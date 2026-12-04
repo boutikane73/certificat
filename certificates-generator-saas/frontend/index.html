@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة شهادات التخرج الاحترافية (SaaS + شارحيلي)</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#1e3a8a">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="app-header no-print">
+    <div class="app-brand">
+      <span>🎓 منصة شهادات التخرج</span>
+      <span id="subBadge" class="sub-badge inactive">بدون اشتراك مفعل</span>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-outline" id="authOpenBtn">تسجيل الدخول / حساب جديد</button>
+      <button type="button" class="btn btn-outline" id="logoutBtn" style="display:none;">خروج</button>
+      <button type="button" class="btn" id="saveCloudBtn">حفظ سحابي</button>
+      <button type="button" class="btn" id="printBatchBtn">طباعة الكل (جماعي)</button>
+      <button type="button" class="btn btn-primary" id="printSingleBtn">طباعة / تصدير PDF</button>
+    </div>
+  </header>
+
+  <main class="app-workspace">
+    <aside class="controls-sidebar no-print">
+      <div class="tabs-bar">
+        <button type="button" class="tab-btn active" data-tab="stage">البيانات</button>
+        <button type="button" class="tab-btn" data-tab="design">التصميم</button>
+        <button type="button" class="tab-btn" data-tab="branding">الشعار</button>
+        <button type="button" class="tab-btn" data-tab="batch">جماعي</button>
+        <button type="button" class="tab-btn" data-tab="billing">الاشتراك</button>
+      </div>
+
+      <div class="tab-content-wrap">
+        <section class="tab-panel active" id="tab-stage">
+          <div class="field-group">
+            <label>المرحلة التعليمية</label>
+            <div class="stage-grid">
+              <button type="button" class="stage-btn" data-stage="primary">الابتدائية</button>
+              <button type="button" class="stage-btn" data-stage="middle">المتوسطة</button>
+              <button type="button" class="stage-btn" data-stage="high">الثانوية</button>
+              <button type="button" class="stage-btn" data-stage="university">الجامعية</button>
+            </div>
+          </div>
+
+          <div class="field-group" id="directorateNameGroup">
+            <label for="directorateName">مديرية التربية لولاية</label>
+            <input type="text" id="directorateName" class="input">
+          </div>
+
+          <div class="field-group" id="institutionNameGroup">
+            <label for="institutionName">اسم المؤسسة التعليمية / الجامعة</label>
+            <input type="text" id="institutionName" class="input">
+          </div>
+
+          <div class="field-group" id="universityNumberGroup">
+            <label for="universityNumber">الرقم (المرحلة الجامعية)</label>
+            <input type="text" id="universityNumber" class="input">
+          </div>
+
+          <div class="field-group">
+            <label for="academicYear">العام الدراسي / الجامعي</label>
+            <input type="text" id="academicYear" class="input">
+          </div>
+
+          <div class="field-group">
+            <label for="certTitle">عنوان الشهادة</label>
+            <input type="text" id="certTitle" class="input">
+          </div>
+
+          <div class="field-group">
+            <label for="certSubtitle">الوصف الفرعي / المرحلة</label>
+            <input type="text" id="certSubtitle" class="input">
+          </div>
+
+          <div class="field-group">
+            <label for="studentName">اسم التلميذ(ة) / الطالب(ة)</label>
+            <input type="text" id="studentName" class="input">
+          </div>
+
+          <div class="field-group">
+            <label for="gradeText">التقدير أو المعدل</label>
+            <input type="text" id="gradeText" class="input">
+          </div>
+
+          <div class="field-group">
+            <label for="serialNumber">الرقم التسلسلي للشهادة</label>
+            <input type="text" id="serialNumber" class="input">
+          </div>
+
+          <div class="field-group">
+            <label for="bodyText">نص الشهادة</label>
+            <textarea id="bodyText" class="textarea"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="directorTitle">صفة الموقّع</label>
+            <input type="text" id="directorTitle" class="input">
+          </div>
+
+          <div class="field-group">
+            <label for="directorName">اسم الموقّع</label>
+            <input type="text" id="directorName" class="input">
+          </div>
+
+          <div class="field-group">
+            <label for="issueDate">تاريخ الإصدار</label>
+            <input type="date" id="issueDate" class="input">
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-design">
+          <div class="field-group">
+            <label>زخارف الشهادة</label>
+            <div class="ornament-grid" id="ornamentGrid"></div>
+          </div>
+
+          <div class="field-group">
+            <label for="templateSelect">نمط الإطار والقالب</label>
+            <select id="templateSelect" class="select">
+              <option value="classic-gold">كلاسيكي ذهبي</option>
+              <option value="academic-formal">أكاديمي رسمي</option>
+              <option value="modern-geo">عصري هندسي</option>
+              <option value="primary-joy">مبهج للمرحلة الابتدائية</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="fontSelect">الخط العربي</label>
+            <select id="fontSelect" class="select">
+              <option value="Amiri">Amiri (أميري)</option>
+              <option value="Cairo">Cairo (كايرو)</option>
+              <option value="Tajawal">Tajawal (تجوال)</option>
+              <option value="Aref Ruqaa">Aref Ruqaa (رقعة)</option>
+              <option value="Reem Kufi">Reem Kufi (ريم كوفي)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="primaryColor">اللون الأساسي</label>
+            <input type="color" id="primaryColor" class="input" style="height:40px;padding:3px;">
+          </div>
+
+          <div class="field-group">
+            <label for="accentColor">اللون الثانوي</label>
+            <input type="color" id="accentColor" class="input" style="height:40px;padding:3px;">
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-branding">
+          <div class="field-group">
+            <label for="logoUpload">رفع شعار المؤسسة</label>
+            <input type="file" id="logoUpload" accept="image/*" class="input">
+            <button type="button" class="btn btn-outline" id="clearLogoBtn" style="margin-top:8px;">إزالة الشعار</button>
+          </div>
+
+          <div class="field-group">
+            <label for="sealUpload">رفع ختم رسمي</label>
+            <input type="file" id="sealUpload" accept="image/*" class="input">
+            <button type="button" class="btn btn-outline" id="clearSealBtn" style="margin-top:8px;">استخدام الختم الدائري</button>
+          </div>
+
+          <div class="field-group">
+            <label for="sealLabel">نص الختم الدائري</label>
+            <input type="text" id="sealLabel" class="input">
+          </div>
+
+          <div class="field-group">
+            <label>الشهادات المحفوظة سحابياً</label>
+            <div id="savedCertsList" class="saved-list"></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-batch">
+          <div class="field-group">
+            <label for="batchTextarea">قائمة التلاميذ / الطلبة (الاسم | التقدير | الرقم التسلسلي)</label>
+            <textarea id="batchTextarea" class="textarea" style="min-height:170px;"></textarea>
+          </div>
+          <button type="button" class="btn btn-primary" id="applyBatchBtn" style="width:100%;">تحديث القائمة الجماعية</button>
+        </section>
+
+        <section class="tab-panel" id="tab-billing">
+          <div id="accountStatusBox" class="plan-card"></div>
+          <div class="field-group">
+            <label>باقات الاشتراك المتاحة (الدفع عبر شارحيلي)</label>
+            <div id="plansList"></div>
+          </div>
+          <div class="field-group">
+            <label>سجل المدفوعات</label>
+            <div id="paymentsHistory" class="saved-list"></div>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <section class="preview-column">
+      <div class="preview-toolbar no-print">
+        <div class="zoom-controls">
+          <button type="button" class="btn btn-outline" id="zoomOutBtn">-</button>
+          <span id="zoomLabel" style="font-size:12px;min-width:44px;text-align:center;">78%</span>
+          <button type="button" class="btn btn-outline" id="zoomInBtn">+</button>
+          <button type="button" class="btn btn-outline" id="fitZoomBtn">ملاءمة</button>
+        </div>
+
+        <div class="batch-nav">
+          <button type="button" class="btn btn-outline" id="prevStudentBtn">السابق</button>
+          <span id="batchCounter" style="font-size:12px;min-width:52px;text-align:center;">1 / 3</span>
+          <button type="button" class="btn btn-outline" id="nextStudentBtn">التالي</button>
+        </div>
+      </div>
+
+      <div class="preview-stage" id="previewStage">
+        <div class="single-preview-wrap" id="singlePreviewWrap"></div>
+        <div class="batch-print-container" id="batchPrintContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-box">
+      <h3 class="modal-title" id="authModalTitle">تسجيل الدخول إلى المنصة</h3>
+      <form id="authForm">
+        <div id="registerFields" style="display:none;">
+          <div class="field-group">
+            <label for="authFullName">الاسم الكامل</label>
+            <input type="text" id="authFullName" class="input">
+          </div>
+          <div class="field-group">
+            <label for="authOrgName">اسم المؤسسة / المدرسة / الجامعة</label>
+            <input type="text" id="authOrgName" class="input">
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="authEmail">البريد الإلكتروني</label>
+          <input type="email" id="authEmail" class="input" required>
+        </div>
+        <div class="field-group">
+          <label for="authPassword">كلمة المرور</label>
+          <input type="password" id="authPassword" class="input" required>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px;">
+          <button type="submit" class="btn btn-primary" style="flex:1;">تأكيد</button>
+          <button type="button" class="btn btn-outline" id="authCloseBtn">إغلاق</button>
+        </div>
+      </form>
+      <button type="button" class="btn btn-outline" id="authSwitchBtn" style="width:100%;margin-top:10px;">ليس لديك حساب؟ أنشئ حساباً</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+    }
+  </script>
+</body>
+</html>
