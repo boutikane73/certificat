@@ -399,8 +399,7 @@ document.addEventListener('DOMContentLoaded', () => {
     el('primaryColor').value = state.primaryColor;
     el('accentColor').value = state.accentColor;
     el('sealLabel').value = state.sealLabel;
-    el('batchTextarea').value = state.batchList.map((i) => `${i.name} | ${i.grade} | ${i.serial}`).join('
-');
+    el('batchTextarea').value = state.batchList.map((i) => `${i.name} | ${i.grade} | ${i.serial}`).join('\n');
     updateStageFieldVisibility();
   }
 
@@ -482,8 +481,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function parseBatchText(text) {
     return text
-      .split(/?
-/)
+      .split(/\r?\n/)
       .map((l) => l.trim())
       .filter(Boolean)
       .map((line, idx) => {
