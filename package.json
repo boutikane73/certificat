@@ -7,3 +7,11 @@
     "start": "npm --prefix certificates-generator-saas/backend start"
   }
 }
+```[cite: 7, 9, 14]
+
+3. اكتب رسالة في **Commit message** واضغط **Commit new file** لحفظه مباشرة في الفرع الرئيسي.
+
+### ملاحظة مهمة إذا كنت قد حللت الأمر سابقاً
+إذا كنت قد أضفت `package.json` في الجذر أو عدّلت **Root Directory** على `certificates-generator-saas/backend` ووصلت إلى `Deployment successful` في خدمة أخرى أو نشر سابق، فتأكد أن هذا التنبيه يخص **نفس الخدمة/النشر الحالي**؛ وإذا كان يخص خدمة جديدة أو نشر لم يُحدَّث بعد، فإضافة الملف في الجذر أو ضبط **Root Directory** إلى `certificates-generator-saas/backend` سيزيل هذا التشخيص عند إعادة البناء[cite: 7, 9, 14].
+
+هل يظهر هذا التنبيه على خدمة جديدة أم على نفس الخدمة التي أعطتك `Deployment successful`؟
