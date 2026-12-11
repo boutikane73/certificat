@@ -619,3 +619,24 @@ html { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) { .lp-cert { animation: none; } html { scroll-behavior: auto; } }
 @media print { .landing { display: none !important; } }
+
+/* Landing: light theme */
+.landing.light { --panel-bg: #ffffff; --panel-border: #e2e8f0; --text-main: #0f172a; --text-muted: #475569; background: #f8fafc; color: #0f172a; }
+.landing.light .lp-nav { background: rgba(255,255,255,.85); border-bottom-color: #e2e8f0; }
+.landing.light .lp-links a:hover { color: #0f172a; }
+.landing.light .btn-outline { color: #0f172a; border-color: #cbd5e1; background: #fff; }
+.landing.light .lp-hero { background: radial-gradient(900px 420px at 80% -10%, rgba(59,130,246,.16), transparent 60%), radial-gradient(700px 380px at 5% 10%, rgba(212,175,55,.16), transparent 60%); }
+.landing.light .lp-pill { color: #92700c; }
+.landing.light .lp-grad { background: linear-gradient(90deg, #2563eb, #b8901f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.landing.light .lp-stats { background: #fff; border-color: #e2e8f0; }
+.landing.light .lp-stats-grid strong { color: #1e3a8a; }
+.landing.light .lp-alt { background: #f1f5f9; }
+.landing.light .lp-card, .landing.light .lp-plan, .landing.light .lp-faq details { box-shadow: 0 4px 16px rgba(15,23,42,.06); }
+.landing.light .lp-card:hover { box-shadow: 0 14px 34px rgba(37,99,235,.15); }
+.landing.light .lp-final { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; }
+.landing.light .lp-cert { box-shadow: 0 30px 60px rgba(15,23,42,.2), 0 0 0 1px rgba(212,175,55,.5); }
+.landing.light .lp-footer { border-top-color: #e2e8f0; }
+
+.lp-theme { padding: 8px 12px; min-width: 42px; }
+.landing.light .lp-theme { background: #fff; }
+@media (max-width: 860px) { .lp-nav-actions .btn-outline.lp-theme { display: inline-block; } }

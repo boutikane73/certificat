@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cert-saas-v3';
+const CACHE_NAME = 'cert-saas-v4';
 const ASSETS = [
   './',
   './index.html',

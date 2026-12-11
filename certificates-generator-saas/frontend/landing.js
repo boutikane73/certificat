@@ -36,6 +36,21 @@
     }
   });
 
+  var landing = document.getElementById('landing');
+  var themeBtn = document.getElementById('lpThemeBtn');
+  function applyTheme(t) {
+    landing.classList.toggle('light', t === 'light');
+    themeBtn.textContent = t === 'light' ? '☀️' : '🌙';
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'light' ? '#f8fafc' : '#1e3a8a');
+  }
+  applyTheme(localStorage.getItem('landing_theme') === 'light' ? 'light' : 'dark');
+  themeBtn.addEventListener('click', function () {
+    var next = landing.classList.contains('light') ? 'dark' : 'light';
+    localStorage.setItem('landing_theme', next);
+    applyTheme(next);
+  });
+
   var home = document.getElementById('homeBtn');
   if (home) home.addEventListener('click', showLanding);
 
