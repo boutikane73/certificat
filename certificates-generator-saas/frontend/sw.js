@@ -1,9 +1,10 @@
-const CACHE_NAME = 'cert-saas-v2';
+const CACHE_NAME = 'cert-saas-v3';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
+  './landing.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png'
