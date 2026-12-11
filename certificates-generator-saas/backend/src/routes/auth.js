@@ -1,4 +1,5 @@
 const express = require('express');
+const rateLimit = require('express-rate-limit');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const config = require('../config/env');
@@ -7,17 +8,36 @@ const { requireAuth, getActiveSubscription } = require('../middleware/auth');
 
 const router = express.Router();
 
-router.post('/register', async (req, res) => {
+const MIN_PASSWORD_LENGTH = 8;
+
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skipSuccessfulRequests: true,
+  message: { ok: false, error: 'محاولات كثيرة. يرجى المحاولة بعد 15 دقيقة.' }
+});
+
+const registerLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { ok: false, error: 'تم تجاوز عدد محاولات إنشاء الحسابات. يرجى المحاولة لاحقاً.' }
+});
+
+router.post('/register', registerLimiter, async (req, res) => {
   try {
     const fullName = String(req.body.full_name || '').trim();
     const organizationName = String(req.body.organization_name || '').trim();
     const email = String(req.body.email || '').trim().toLowerCase();
     const password = String(req.body.password || '');
 
-    if (!fullName || !organizationName || !email || password.length < 6) {
+    if (!fullName || !organizationName || !email || password.length < MIN_PASSWORD_LENGTH) {
       return res.status(400).json({
         ok: false,
-        error: 'يرجى إدخال الاسم الكامل، اسم المؤسسة، البريد الإلكتروني، وكلمة مرور (6 أحرف فأكثر).'
+        error: 'يرجى إدخال الاسم الكامل، اسم المؤسسة، البريد الإلكتروني، وكلمة مرور (8 أحرف فأكثر).'
       });
     }
 
@@ -45,7 +65,7 @@ router.post('/register', async (req, res) => {
   }
 });
 
-router.post('/login', async (req, res) => {
+router.post('/login', loginLimiter, async (req, res) => {
   try {
     const email = String(req.body.email || '').trim().toLowerCase();
     const password = String(req.body.password || '');

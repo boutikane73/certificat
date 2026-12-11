@@ -11,6 +11,9 @@ const certRoutes = require('./routes/certificates');
 
 const app = express();
 
+// Behind Railway's proxy: needed so rate limiting sees the real client IP.
+app.set('trust proxy', 1);
+
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors());
 
