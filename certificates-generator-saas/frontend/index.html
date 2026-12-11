@@ -8,8 +8,123 @@
   <meta name="theme-color" content="#1e3a8a">
   <link rel="stylesheet" href="./style.css">
 </head>
-<body>
+<body class="show-landing">
+  <div class="landing no-print" id="landing">
+    <nav class="lp-nav">
+      <div class="lp-container lp-nav-inner">
+        <a class="lp-logo" href="#top"><span class="lp-logo-mark">🎓</span> منصة الشهادات</a>
+        <div class="lp-links">
+          <a href="#features">المزايا</a>
+          <a href="#how">كيف تعمل</a>
+          <a href="#pricing">الأسعار</a>
+          <a href="#faq">الأسئلة الشائعة</a>
+        </div>
+        <div class="lp-nav-actions">
+          <button type="button" class="btn btn-outline lp-theme" id="lpThemeBtn" aria-label="تبديل الوضع الفاتح / الداكن" title="تبديل الوضع">🌙</button>
+          <button type="button" class="btn btn-outline" data-lp="login">تسجيل الدخول</button>
+          <button type="button" class="btn btn-primary" data-lp="start">ابدأ الآن</button>
+        </div>
+      </div>
+    </nav>
+
+    <header class="lp-hero" id="top">
+      <div class="lp-container lp-hero-grid">
+        <div class="lp-hero-text">
+          <span class="lp-pill">✨ شهادات احترافية في ثوانٍ</span>
+          <h1>أنشئ شهادات التخرج والتقدير <span class="lp-grad">بتصميم راقٍ</span> وبضغطة زر</h1>
+          <p>صمّم شهادات بشعار مؤسستك، وولّد مئات الشهادات دفعة واحدة، ثم اطبعها أو صدّرها بصيغة PDF بجودة عالية.</p>
+          <div class="lp-cta">
+            <button type="button" class="btn btn-primary lp-btn-lg" data-lp="start">ابدأ مجانًا</button>
+            <a class="btn btn-outline lp-btn-lg" href="#pricing">شاهد الباقات</a>
+          </div>
+          <ul class="lp-trust">
+            <li>دعم كامل للغة العربية</li>
+            <li>طباعة وتصدير PDF</li>
+            <li>دفع آمن عبر شارجيلي</li>
+          </ul>
+        </div>
+        <div class="lp-hero-visual" aria-hidden="true">
+          <div class="lp-cert">
+            <div class="lp-cert-border">
+              <div class="lp-cert-seal">★</div>
+              <div class="lp-cert-kicker">شهادة تخرج</div>
+              <div class="lp-cert-title">تُمنح هذه الشهادة إلى</div>
+              <div class="lp-cert-name">محمد أحمد</div>
+              <div class="lp-cert-line"></div>
+              <div class="lp-cert-text">تقديرًا لجهوده وتفوقه في إتمام البرنامج بنجاح</div>
+              <div class="lp-cert-sign"><span>المدير</span><span>التاريخ</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="lp-stats">
+      <div class="lp-container lp-stats-grid">
+        <div><strong>+100</strong><span>شهادة في الدفعة الواحدة</span></div>
+        <div><strong>PDF</strong><span>جودة طباعة عالية</span></div>
+        <div><strong>RTL</strong><span>تصميم عربي أصيل</span></div>
+        <div><strong>24/7</strong><span>متاحة من أي جهاز</span></div>
+      </div>
+    </section>
+
+    <section class="lp-section" id="features">
+      <div class="lp-container">
+        <h2 class="lp-h2">كل ما تحتاجه لإصدار شهادات احترافية</h2>
+        <p class="lp-sub">أدوات بسيطة وقوية لتوفير وقتك ورفع جودة شهاداتك.</p>
+        <div class="lp-grid">
+          <div class="lp-card"><div class="lp-ico">🎨</div><h3>تصاميم قابلة للتخصيص</h3><p>اختر الألوان والخطوط العربية الأنيقة وعدّل تفاصيل الشهادة مع معاينة فورية.</p></div>
+          <div class="lp-card"><div class="lp-ico">🏫</div><h3>شعار مؤسستك</h3><p>أضف شعار مدرستك أو جامعتك أو شركتك ليظهر على كل شهادة.</p></div>
+          <div class="lp-card"><div class="lp-ico">⚡</div><h3>إصدار جماعي</h3><p>الصق قائمة الأسماء وولّد الشهادات كلها دفعة واحدة دون تكرار العمل.</p></div>
+          <div class="lp-card"><div class="lp-ico">🖨️</div><h3>طباعة وتصدير PDF</h3><p>جاهزة للطباعة على ورق A4 أو للتصدير والمشاركة رقميًا.</p></div>
+          <div class="lp-card"><div class="lp-ico">☁️</div><h3>حفظ سحابي</h3><p>احفظ تصاميمك في حسابك وارجع إليها من أي جهاز.</p></div>
+          <div class="lp-card"><div class="lp-ico">📱</div><h3>تطبيق على الجوال</h3><p>ثبّت المنصة كتطبيق على هاتفك واعمل بسهولة في أي وقت.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-alt" id="how">
+      <div class="lp-container">
+        <h2 class="lp-h2">ثلاث خطوات فقط</h2>
+        <div class="lp-steps">
+          <div class="lp-step"><span>1</span><h3>أدخل البيانات</h3><p>اكتب اسم المؤسسة ونص الشهادة وأسماء المستفيدين.</p></div>
+          <div class="lp-step"><span>2</span><h3>خصّص التصميم</h3><p>اختر الألوان والخط وأضف شعارك وشاهد النتيجة مباشرة.</p></div>
+          <div class="lp-step"><span>3</span><h3>اطبع أو صدّر</h3><p>احصل على شهاداتك بصيغة PDF أو اطبعها فورًا.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lp-section" id="pricing">
+      <div class="lp-container">
+        <h2 class="lp-h2">باقات بسيطة وأسعار واضحة</h2>
+        <p class="lp-sub">الدفع بالدينار الجزائري عبر شارجيلي.</p>
+        <div class="lp-plans" id="lpPlans"><p class="lp-muted">جارٍ تحميل الباقات...</p></div>
+      </div>
+    </section>
+
+    <section class="lp-section lp-alt" id="faq">
+      <div class="lp-container lp-faq">
+        <h2 class="lp-h2">أسئلة شائعة</h2>
+        <details><summary>هل أحتاج إلى حساب؟</summary><p>يمكنك تجربة المحرر مباشرة. الحساب مطلوب للحفظ السحابي والإصدار الجماعي والاشتراك.</p></details>
+        <details><summary>كيف أدفع؟</summary><p>الدفع إلكتروني وآمن عبر بوابة شارجيلي (Chargily Pay) من تبويب الاشتراك.</p></details>
+        <details><summary>هل يمكنني استخدام شعار مؤسستي؟</summary><p>نعم، ارفع الشعار من تبويب «الشعار» وسيظهر على جميع الشهادات.</p></details>
+        <details><summary>هل أستطيع الطباعة بصيغة PDF؟</summary><p>نعم، زر «طباعة / تصدير PDF» يتيح الطباعة أو الحفظ كملف PDF.</p></details>
+      </div>
+    </section>
+
+    <section class="lp-final">
+      <div class="lp-container">
+        <h2>جاهز لإصدار شهاداتك الأولى؟</h2>
+        <p>ابدأ الآن وشاهد شهادتك جاهزة خلال دقائق.</p>
+        <button type="button" class="btn btn-primary lp-btn-lg" data-lp="start">افتح المحرر</button>
+      </div>
+    </section>
+
+    <footer class="lp-footer"><div class="lp-container">© منصة شهادات التخرج — جميع الحقوق محفوظة</div></footer>
+  </div>
+
   <header class="app-header no-print">
+    <button type="button" class="btn btn-outline" id="homeBtn">الرئيسية</button>
     <div class="app-brand">
       <span>🎓 منصة شهادات التخرج</span>
       <span id="subBadge" class="sub-badge inactive">بدون اشتراك مفعل</span>
@@ -252,6 +367,7 @@
   <div class="toast" id="toast"></div>
 
   <script src="./app.js"></script>
+  <script src="./landing.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
