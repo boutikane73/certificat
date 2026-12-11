@@ -132,6 +132,12 @@ document.addEventListener('DOMContentLoaded', () => {
     return { status: res.status, data };
   }
 
+  // Free trial: no active subscription => watermarked output and small batches.
+  let trialMaxBatch = 3;
+  function isTrial() {
+    return !(currentSub && currentSub.status === 'active');
+  }
+
   function updateAuthAndSubUI() {
     const badge = el('subBadge');
     const authBtn = el('authOpenBtn');
@@ -161,6 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div style="font-size:11px;color:#94a3b8;">اختر باقة وادفع عبر شارحيلي لتفعيل الحفظ السحابي والطباعة الجماعية.</div>`;
       }
     }
+    if (typeof render === 'function' && el('singlePreviewWrap')) render();
   }
 
   async function refreshSessionAndBilling() {
@@ -472,6 +479,13 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
     `;
+    if (isTrial()) {
+      const wm = document.createElement('div');
+      wm.className = 'cert-watermark';
+      wm.setAttribute('aria-hidden', 'true');
+      wm.textContent = 'نسخة تجريبية';
+      sheet.appendChild(wm);
+    }
     return sheet;
   }
 
@@ -648,6 +662,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   el('printBatchBtn').addEventListener('click', async () => {
+    if (!authToken && isTrial() && state.batchList.length > trialMaxBatch) {
+      showToast(`النسخة التجريبية تسمح بطباعة ${trialMaxBatch} شهادات كحد أقصى. أنشئ حساباً واشترك للطباعة الجماعية الكاملة.`);
+      openAuthModal('register');
+      return;
+    }
     if (authToken) {
       const { status, data } = await api('/api/certificates/batch-authorize', {
         method: 'POST',
@@ -723,5 +742,8 @@ document.addEventListener('DOMContentLoaded', () => {
   renderOrnamentGallery();
   render();
   loadPlansAndHistory();
+  api('/api/config').then(({ data }) => {
+    if (data && data.ok && data.trial) trialMaxBatch = Number(data.trial.max_batch) || trialMaxBatch;
+  }).catch(() => {});
   refreshSessionAndBilling();
 });

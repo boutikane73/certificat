@@ -27,6 +27,11 @@ app.get('/api/health', (req, res) => {
   res.json({ ok: true, service: 'certificates-saas', mode: config.chargily.mode });
 });
 
+// Public, non-secret settings the frontend needs (trial limits etc.).
+app.get('/api/config', (req, res) => {
+  res.json({ ok: true, trial: { max_batch: config.trial.maxBatch } });
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/billing', billingRoutes);
 app.use('/api/webhooks', webhookRoutes);
