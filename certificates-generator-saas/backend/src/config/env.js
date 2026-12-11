@@ -10,6 +10,10 @@ module.exports = {
   sqlitePath: process.env.SQLITE_PATH
     ? path.resolve(process.cwd(), process.env.SQLITE_PATH)
     : path.resolve(__dirname, '../../data/certificates_saas.sqlite'),
+  trial: {
+    // Max certificates in one batch print for accounts without an active subscription.
+    maxBatch: Math.max(1, Number(process.env.TRIAL_MAX_BATCH || 3))
+  },
   chargily: {
     apiKey: process.env.CHARGILY_API_KEY || '',
     webhookSecret: process.env.CHARGILY_WEBHOOK_SECRET || '',

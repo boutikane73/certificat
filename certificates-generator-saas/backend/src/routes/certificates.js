@@ -1,6 +1,7 @@
 const express = require('express');
 const { run, all, get } = require('../db/database');
-const { requireAuth, requireActiveSubscription } = require('../middleware/auth');
+const config = require('../config/env');
+const { requireAuth, requireActiveSubscription, getActiveSubscription } = require('../middleware/auth');
 
 const router = express.Router();
 
@@ -37,12 +38,27 @@ router.post('/', requireAuth, requireActiveSubscription, async (req, res) => {
   }
 });
 
-router.post('/batch-authorize', requireAuth, requireActiveSubscription, async (req, res) => {
+router.post('/batch-authorize', requireAuth, async (req, res) => {
   const count = Number(req.body.count || 0);
-  const maxAllowed = Number(req.subscription.max_batch_size || 0);
   if (count <= 0) {
     return res.status(400).json({ ok: false, error: 'القائمة الجماعية فارغة.' });
   }
+
+  const subscription = await getActiveSubscription(req.user.id);
+  if (!subscription) {
+    // Free trial: small batches are allowed, printed with a watermark by the client.
+    const trialMax = config.trial.maxBatch;
+    if (count > trialMax) {
+      return res.status(402).json({
+        ok: false,
+        code: 'SUBSCRIPTION_REQUIRED',
+        error: `النسخة التجريبية تسمح بطباعة ${trialMax} شهادات كحد أقصى. اشترك لطباعة ${count} شهادة بدون علامة مائية.`
+      });
+    }
+    return res.json({ ok: true, authorized: true, trial: true, max_batch_size: trialMax });
+  }
+
+  const maxAllowed = Number(subscription.max_batch_size || 0);
   if (count > maxAllowed) {
     return res.status(403).json({
       ok: false,
